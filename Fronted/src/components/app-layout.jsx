@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import { useCatalog } from '../catalog/catalog-context.jsx';
+import CatalogLoader from './catalog-loader.jsx';
 import { BottomNav, Sidebar, TopBar } from './navigation.jsx';
 import RecipeDrawer from './recipe-drawer.jsx';
 
@@ -7,7 +8,7 @@ const RETRY = 'min-h-11 font-bold underline';
 
 function CatalogGate() {
   const { status, source, reload } = useCatalog();
-  if (status === 'loading') return <p role="status" className="py-16 text-center text-cacao-suave">Cargando recetas…</p>;
+  if (status === 'loading') return <CatalogLoader />;
   if (status === 'error') {
     return (
       <div role="alert" className="rounded-3xl bg-error-fondo p-8 text-center text-error">

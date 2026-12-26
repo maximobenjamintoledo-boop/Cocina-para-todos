@@ -1,5 +1,5 @@
 import { ArrowRight, ExternalLink, Flame, Play, TriangleAlert } from 'lucide-react';
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { getThumbnailUrl, getWatchUrl, getYouTubeId } from '../catalog/youtube.js';
 import { caloriesPerServing, formatKcal } from '../nutrition-diet/calories.js';
 import { CROSS_CONTAMINATION_WARNING, needsGlutenWarning } from '../nutrition-diet/dietary-labels.js';
@@ -14,17 +14,22 @@ function calorieLabel(recipe) {
 
 function RecipeCard({ recipe, onOpen }) {
   const videoId = recipe.videoUrl ? getYouTubeId(recipe.videoUrl) : null;
+  const [imageReady, setImageReady] = useState(false);
 
+  // Toda la tarjeta abre la receta: el botón "Ver receta" se estira sobre ella (after:inset-0)
+  // y Guardar / YouTube quedan por encima (relative z-10) para seguir funcionando aparte.
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-borde bg-white shadow-sm">
-      <div className="relative aspect-video bg-lino">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-borde bg-white shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:border-tomate/40 hover:shadow-lg has-[:active]:translate-y-0 has-[:active]:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+      <div className={`relative aspect-video overflow-hidden bg-lino ${videoId && !imageReady ? 'animate-pulse' : ''}`}>
         {videoId ? (
           <img
             src={getThumbnailUrl(videoId)}
             alt={`Miniatura del video: ${recipe.name}`}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover"
+            onLoad={() => setImageReady(true)}
+            onError={() => setImageReady(true)}
+            className={`h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none ${imageReady ? 'opacity-100' : 'opacity-0'}`}
           />
         ) : (
           <p className="flex h-full items-center justify-center text-sm text-cacao-suave">Video no disponible</p>
@@ -43,7 +48,7 @@ function RecipeCard({ recipe, onOpen }) {
 
       <div className="flex flex-1 flex-col gap-2 p-5">
         <TagList recipe={recipe} />
-        <h3 className="text-lg font-bold leading-6">{recipe.name}</h3>
+        <h3 className="text-lg font-bold leading-6 transition-colors group-hover:text-tomate">{recipe.name}</h3>
         {recipe.channel && (
           <p className="flex items-center gap-2 text-sm text-cacao-suave">
             <span aria-hidden="true" className="rounded bg-tomate-claro p-1 text-tomate">
@@ -68,19 +73,19 @@ function RecipeCard({ recipe, onOpen }) {
           <button
             type="button"
             onClick={() => onOpen(recipe.id)}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-tomate px-4 text-sm font-bold text-white hover:bg-tomate-oscuro"
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-tomate px-4 text-sm font-bold text-white group-hover:bg-tomate-oscuro after:absolute after:inset-0 after:rounded-3xl"
           >
             Ver receta
-            <ArrowRight size={16} aria-hidden="true" />
+            <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
             <span className="sr-only">: {recipe.name}</span>
           </button>
-          <SaveButton recipe={recipe} />
+          <SaveButton recipe={recipe} className="relative z-10" />
           {videoId && (
             <a
               href={getWatchUrl(videoId)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-11 w-9 items-center justify-center text-cacao-suave hover:text-tomate"
+              className="relative z-10 flex h-11 w-9 items-center justify-center text-cacao-suave hover:text-tomate"
             >
               <ExternalLink size={18} aria-hidden="true" />
               <span className="sr-only">Ver {recipe.name} en YouTube (se abre en otra pestaña)</span>

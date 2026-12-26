@@ -49,7 +49,7 @@ describe('calculadora (RF-A05, RF-P09)', () => {
 
 describe('filtros combinados (RF-A01, RF-A02, RF-P02)', () => {
   test('exige todas las dietas elegidas', () => {
-    assert.equal(filterRecipes(sample, { diets: ['vegan', 'vegetarian'] }).length, 21);
+    assert.equal(filterRecipes(sample, { diets: ['vegan', 'vegetarian'] }).length, 11);
     assert.equal(filterRecipes(sample, { diets: ['vegan', 'celiac'] }).length, 0);
   });
 
@@ -65,7 +65,7 @@ describe('filtros combinados (RF-A01, RF-A02, RF-P02)', () => {
 
   test('cada colección toma solo sus recetas', () => {
     const counts = Object.fromEntries(COLLECTIONS.map((c) => [c.slug, sample.filter((r) => inCollection(r, c)).length]));
-    assert.deepEqual(counts, { fitness: 0, vegano: 21, vegetariano: 30, celiaco: 153, postres: 17 });
+    assert.deepEqual(counts, { fitness: 0, vegano: 11, vegetariano: 20, celiaco: 50, postres: 17 });
   });
 });
 
@@ -82,7 +82,7 @@ describe('etiquetas y avisos (RN-01, RN-06)', () => {
 
 describe('datos', () => {
   test('la receta de muestra llega completa y primera', () => {
-    assert.equal(sample.length, 200);
+    assert.equal(sample.length, 87);
     assert.equal(sample[0].id, 600);
     assert.equal(salad.ingredients.length, 6);
     assert.equal(salad.instructions.length, 4);

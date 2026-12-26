@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth/auth-context.jsx';
 import { CatalogProvider } from './catalog/catalog-context.jsx';
 import AppLayout from './components/app-layout.jsx';
+import CatalogLoader from './components/catalog-loader.jsx';
 import ExplorePage from './pages/explore-page.jsx';
 import FavoritesPage from './pages/favorites-page.jsx';
 import HomePage from './pages/home-page.jsx';
@@ -11,7 +12,13 @@ import ShoppingListPage from './pages/shopping-list-page.jsx';
 /** Se entra con sesión de Supabase o como visitante. */
 function RequireAccess({ children }) {
   const { loading, user, isGuest } = useAuth();
-  if (loading) return <p role="status" className="p-10 text-center">Cargando…</p>;
+  if (loading) {
+    return (
+      <div className="px-4 py-16">
+        <CatalogLoader label="Preparando la cocina" cards={0} />
+      </div>
+    );
+  }
   return user || isGuest ? children : <Navigate to="/ingresar" replace />;
 }
 
