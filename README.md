@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="Identidad/logo-provisorio.png" alt="Cocina para Todos" width="360" />
 </p>
@@ -23,7 +22,14 @@
 
 ## Qué es
 
-**Cocina para Todos** ayuda a aprender a cocinar con videos guiados paso a paso. Podés filtrar por dietas (celíacos, veganos, fitness y más), ajustar cantidades según comensales y armar tu lista de compras.
+**Cocina para Todos**
+
+es una aplicación web para aprender a cocinar de forma simple, inclusiva y sin vueltas, combinando recetas con videos guiados paso a paso.
+
+* **Filtros por dieta:** Sin TACC, vegana, vegetariana, fitness y postres.
+* **Escalado automático:** Ajustá las cantidades de cada ingrediente según la cantidad de comensales.
+* **Info nutricional:** Consultá los datos de cada plato antes de cocinar.
+* **Lista de compras:** Armá y llevate todo lo que necesitás para ir al súper.
 
 ## Demo
 
